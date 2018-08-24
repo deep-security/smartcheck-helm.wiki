@@ -1,0 +1,85 @@
+The default Deep Security Smart Check install creates a self-signed TLS certificate. This certificate is re-generated every time you upgrade Deep Security Smart Check or perform an update using `helm upgrade`, so users may get into the habit of accepting insecure communications and may get annoyed with having to click through certificate warnings.
+
+You should replace this certificate with your own certificate issued by a trusted certificate authority to improve security and usability for your users.
+
+1. Obtain a certificate from a trusted certificate authority. There will be two associated files: a certificate and a private key. If the certificate authority also provides a file with intermediate certificates, create a composite file that combines the certificates into a chain:
+
+   ```sh
+   cat certificate.pem intermediates.pem > chain.pem
+   ```
+
+2. Create a Kubernetes TLS secret with your certificate and key:
+
+   ```sh
+   kubectl create secret tls dssc-proxy-certificate \
+     --namespace default \
+     --cert=path/to/chain.pem \
+     --key=path/to/key.pem
+   ```
+
+   **The secret must exist in the same namespace as the service.** If you have installed Deep Security Smart Check in a namespace other than `default`, modify the command to use the correct namespace.
+
+3. Include the name of the certificate secret in your `overrides.yaml` file:
+
+   ```yaml
+   certificate:
+     secret:
+       name: dssc-proxy-certificate
+       certificate: tls.crt
+       privateKey: tls.key
+   ```
+
+4. Update the service:
+
+   ```sh
+   helm upgrade \
+     --values overrides.yaml \
+     deepsecurity-smartcheck \
+     https://github.com/deep-security/smartcheck-helm/archive/master.tar.gz
+   ```
+
+   If you are using a specific version of Deep Security Smart Check, use the version number in the command, for example to use version 1.0.4 the command would be:
+
+   ```sh
+   helm upgrade \
+     --values overrides.yaml \
+     deepsecurity-smartcheck \
+     https://github.com/deep-security/smartcheck-helm/archive/1.0.4.tar.gz
+   ```
+
+5. Restart the `proxy` pod:
+
+   ```sh
+   kubectl delete pods \
+     --namespace default \
+     -l "service=proxy,release=deepsecurity-smartcheck"
+   ```
+
+   Kubernetes will automatically restart the `proxy` pod.
+
+Once the `proxy` pod has restarted, you should see that the service is using the new certificate.
+
+## Reverting to the auto-generated certificate
+
+1. Delete the certificate secret name override from your `overrides.yaml` file.
+
+2. Update the service:
+
+   ```sh
+   helm upgrade \
+     --values overrides.yaml \
+     deepsecurity-smartcheck \
+     https://github.com/deep-security/smartcheck-helm/archive/master.tar.gz
+   ```
+
+3. Restart the `proxy` pod:
+
+   ```sh
+   kubectl delete pods \
+     --namespace default \
+     -l "service-proxy,release=deepsecurity-smartcheck"
+   ```
+
+   Kubernetes will automatically restart the `proxy` pod.
+
+Once the `proxy` pod has restarted, you should see that the service is using an auto-generated certificate.
