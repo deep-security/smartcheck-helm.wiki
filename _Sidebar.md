@@ -1,3 +1,4 @@
+- [Configure pre-registry scanning](Configure-pre-registry-scanning)
 - [Implement SAML single sign-on](Implement-SAML-single-sign-on)
 - [Replace the service certificate](Replace-the-service-certificate)
 - [Secure web hooks](Secure-web-hooks)
