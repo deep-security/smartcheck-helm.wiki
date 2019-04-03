@@ -1,25 +1,5 @@
 Deep Security Smart Check gives you an easy way to ensure that the events that your web server is receiving are coming from Deep Security Smart Check and have not been modified in transit.
 
-## Creating the web hook
-
-When you create the web hook, set the `secret` attribute to a value that only Deep Security Smart Check and your server will know. In this example, we're using `correct horse battery staple` as our shared secret, but you should use a long string of random characters.
-
-```http
-POST https://dssc.example.com/api/webhooks HTTP/1.1
-Authorization: Bearer {token}
-Content-Type: application/json
-
-{
-  "name": "secure webhook",
-  "hookUrl": "https://server.example.com/",
-  "active": true,
-  "events": [ "*" ],
-  "secret": "correct horse battery staple",
-}
-```
-
-## Event signing in Deep Security Smart Check
-
 When Deep Security Smart Check calls back to your server, it will compute a signature (HMAC-SHA-256) for the event using the secret as the key and put the signature value in the `X-Scan-Event-Signature` HTTP header.
 
 The request that your server will get will look like this:
@@ -39,7 +19,25 @@ Content-Type: application/json
 }
 ```
 
-## Calculating and checking the signature
+## Create the web hook
+
+When you create the web hook, set the `secret` attribute to a value that only Deep Security Smart Check and your server will know. In this example, we're using `correct horse battery staple` as our shared secret, but you should use a long string of random characters.
+
+```http
+POST https://dssc.example.com/api/webhooks HTTP/1.1
+Authorization: Bearer {token}
+Content-Type: application/json
+
+{
+  "name": "secure webhook",
+  "hookUrl": "https://server.example.com/",
+  "active": true,
+  "events": [ "*" ],
+  "secret": "correct horse battery staple",
+}
+```
+
+## Calculate and check the signature
 
 To check the signature, compute the HMAC-SHA-256 signature of the payload using the secret as the key and compare it with the value in the `X-Scan-Event-Signature` HTTP header. In this example, the secret is stored in the `HMAC_SECRET` environment variable.
 
@@ -74,7 +72,7 @@ if not hmac.compare_digest(actual, expected):
 
 ([full working example](https://github.com/deep-security/smartcheck-samples/tree/master/py-webhook-set-github-status))
 
-## Sending a test event
+## Send a test event
 
 You can use the web hook `ping` API endpoint to send a test event to your web hook:
 

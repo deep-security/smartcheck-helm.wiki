@@ -59,7 +59,9 @@ You should replace this certificate with your own certificate issued by a truste
 
 Once the `proxy` pod has restarted, you should see that the service is using the new certificate.
 
-## Reverting to the auto-generated certificate
+## Revert to the auto-generated certificate
+
+If you need to undo the procedure described above, you can revert to the auto-generated certificate by following these steps:
 
 1. Delete the certificate secret name override from your `overrides.yaml` file.
 

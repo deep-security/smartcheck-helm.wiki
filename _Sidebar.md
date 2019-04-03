@@ -1,3 +1,3 @@
-* [Implementing SAML single sign-on](Implementing-SAML-single-sign-on)
-* [Replacing the service certificate](Replacing-the-service-certificate)
-* [Securing web hooks](Securing-web-hooks)
+- [Implement SAML single sign-on](Implement-SAML-single-sign-on)
+- [Replace the service certificate](Replace-the-service-certificate)
+- [Secure web hooks](Secure-web-hooks)
