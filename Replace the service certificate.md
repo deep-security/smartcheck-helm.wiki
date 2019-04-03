@@ -38,13 +38,13 @@ You should replace this certificate with your own certificate issued by a truste
      https://github.com/deep-security/smartcheck-helm/archive/master.tar.gz
    ```
 
-   If you are using a specific version of Deep Security Smart Check, use the version number in the command, for example to use version 1.0.4 the command would be:
+   If you are using a specific version of Deep Security Smart Check, use the version number in the command, for example to use version 1.2.0 the command would be:
 
    ```sh
    helm upgrade \
      --values overrides.yaml \
      deepsecurity-smartcheck \
-     https://github.com/deep-security/smartcheck-helm/archive/1.0.4.tar.gz
+     https://github.com/deep-security/smartcheck-helm/archive/1.2.0.tar.gz
    ```
 
 5. Restart the `proxy` pod:
