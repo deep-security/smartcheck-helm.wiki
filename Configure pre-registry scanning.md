@@ -34,7 +34,7 @@ If the service certificate is not trusted by your build hosts, you will need to 
 If your certificate is stored in the Kubernetes secret named `dssc-proxy-certificate`, you can get the certificate from your Deep Security Smart Check cluster using this command:
 
 ```sh
-kubectl get secret dssc-proxy-certificate -o go-template='{{.data.certificate | base64decode}}'
+kubectl get secret dssc-proxy-certificate -o go-template='{{index .data "tls.crt" | base64decode}}'
 ```
 
 **NOTE:** You will need `kubectl` version 1.11.0 (June 2018) or later for this command to work.
