@@ -37,6 +37,8 @@ If your certificate is stored in the Kubernetes secret named `dssc-proxy-certifi
 kubectl get secret dssc-proxy-certificate -o go-template='{{.data.certificate | base64decode}}'
 ```
 
+**NOTE:** You will need `kubectl` version 1.11.0 (June 2018) or later for this command to work.
+
 Save the certificate data to a file.
 
 ### Install the certificate on your build hosts
