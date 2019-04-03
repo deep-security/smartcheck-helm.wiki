@@ -1,6 +1,8 @@
-The default Deep Security Smart Check install creates a self-signed TLS certificate. This certificate is re-generated every time you upgrade Deep Security Smart Check or perform an update using `helm upgrade`, so users may get into the habit of accepting insecure communications and may get annoyed with having to click through certificate warnings.
+The default Deep Security Smart Check install creates a self-signed TLS certificate for `example.com`. This certificate is re-generated every time you upgrade Deep Security Smart Check or perform an update using `helm upgrade`, so users may get into the habit of accepting insecure communications and may get annoyed with having to click through certificate warnings.
 
-You should replace this certificate with your own certificate issued by a trusted certificate authority to improve security and usability for your users.
+You should replace this certificate with your own certificate with the correct host / address information, issued by a trusted certificate authority to improve security and usability for your users.
+
+**Note:** You will also need to replace the default certificate if you want to enable [pre-registry scanning](Configure-pre-registry-scanning).
 
 1. Obtain a certificate from a trusted certificate authority. There will be two associated files: a certificate and a private key. If the certificate authority also provides a file with intermediate certificates, create a composite file that combines the certificates into a chain:
 
