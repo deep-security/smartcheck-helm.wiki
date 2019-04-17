@@ -53,6 +53,8 @@ You do not need to restart the Docker daemon on your build hosts.
 
 ## Configure the Deep Security Smart Check plugin for Jenkins
 
+_These instructions require v1.1.0 of the plugin. If you have an older version, please upgrade before using this sample._
+
 If you are using the Deep Security Smart Check plugin for Jenkins, add the `preRegistry` parameters to your `smartcheckScan` call in your `Jenkinsfile` as shown below:
 
 ```groovy
