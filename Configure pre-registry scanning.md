@@ -57,31 +57,13 @@ If you are using the Deep Security Smart Check plugin for Jenkins, add the `preR
 
 ```groovy
 stage("Deep Security Smart Check scan") {
-  withCredentials([
-      usernamePassword([
-          credentialsId: "smartcheck-auth",
-          usernameVariable: "DSSC_USER",
-          passwordVariable: "DSSC_PASSWORD",
-      ])
-  ]){
-      withCredentials([
-          usernamePassword([
-              credentialsId: "preregistry-auth",
-              usernameVariable: "PREREGISTRY_USER",
-              passwordVariable: "PREREGISTRY_PASSWORD",
-          ])
-      ]){
-          smartcheckScan([
-              imageName: "registry.example.com/my-project/my-image",
-              smartcheckHost: "smartcheck.example.com",
-              smartcheckUser: DSSC_USER,
-              smartcheckPassword: DSSC_PASSWORD,
-              preregistryScan: true,
-              preregistryUser: PREREGISTRY_USER,
-              preregistryPassword: PREREGISTRY_PASSWORD,
-          ])
-      }
-  }
+    smartcheckScan([
+        imageName: "registry.example.com/my-project/my-image",
+        smartcheckHost: "smartcheck.example.com",
+        smartcheckCredentialsId: "smartcheck-auth",
+        preregistryScan: true,
+        preregistryCredentialsId: "preregistry-auth",
+    ])
 }
 ```
 
