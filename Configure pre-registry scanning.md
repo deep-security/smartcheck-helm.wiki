@@ -25,6 +25,8 @@ in addition to the overrides for the replaced certificate and run the `helm inst
 
 **Note:** Replace the `registryUser` and `registryPassword` in above with values specific to your site.
 
+**Warning:** The built-in registry in Deep Security Smart Check is intended for pre-registry scanning only. The system will periodically delete images pushed to this registry.
+
 ## Install the scan registry's certificate on your build hosts
 
 If the service certificate is not trusted by your build hosts, you will need to configure the Docker daemon on your build hosts to trust the Deep Security Smart Check service certificate.
