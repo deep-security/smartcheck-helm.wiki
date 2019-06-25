@@ -47,6 +47,8 @@ db:
 
 You can then install Deep Security Smart Check with these overrides.
 
+**NOTE:** At this time, Deep Security Smart Check only supports database certificates with RSA keys.
+
 ## Migrating to an external database
 
 Deep Security Smart Check does not support migrating from the built-in database to an external database. You must re-install.
