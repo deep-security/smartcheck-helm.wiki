@@ -4,3 +4,4 @@
 - [Replace the service certificate](Replace-the-service-certificate)
 - [Create custom content rules](Create-custom-content-rules)
 - [Secure web hooks](Secure-web-hooks)
+- [Re-create an administrator user](Re-create-an-administrator-user)
