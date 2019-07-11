@@ -162,6 +162,17 @@ If you modify the `overrides.yaml` file, you will need to use `helm upgrade`, or
 
 If you did not modify the `overrides.yaml` file, you can simply delete the stuck pods. Kubernetes will re-create the pods.
 
+#### IP address not present in the server certificate
+
+In this example, the error logs show that a secure connection to the database could not be established because Deep Security Smart Check has been configured to connect to the database using an IP address, but the server certificate does not include an entry for that address.
+
+```sh
+$ kubectl logs auth-66b5d948c-t5jj9 -c db-init
+{"component":"db-init","error":"x509: cannot validate certificate for 192.168.2.54 because it doesn't contain any IP SANs","message":"could not get database connection","severity":"info","timestamp":"2019-07-11T11:29:45Z"}
+```
+
+There are two paths to resolving this issue: either configure Deep Security Smart Check to use a host name for the database server (of course, the certificate must be valid for that host name!), or re-create the certificate and ensure that the server's IP address is present in the `Subject Alternative Name` list.
+
 #### SSL is not enabled on the server
 
 In this example, the error logs show that the database server is not running <abbr title="Transport Layer Security">TLS</abbr>, but Deep Security Smart Check has been configured to use TLS.
@@ -183,5 +194,3 @@ See the documentation in the `values.yaml` for more details on options for confi
 Network delays between your external database and the Deep Security Smart Check cluster could cause Deep Security Smart Check to be less responsive or to fail.
 
 Resolving the network delays should resolve the problems.
-
-
