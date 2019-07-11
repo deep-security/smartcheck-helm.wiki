@@ -27,7 +27,7 @@ By default, Deep Security Smart Check uses a secure connection to your database 
 To do this, first create a `ConfigMap` with the certificate authority's certificate:
 
 ```sh
-kubectl create \
+$ kubectl create \
   configmap \
   dssc-db-trust \
   --from-file=ca=ca.pem
@@ -119,7 +119,7 @@ If there are no errors in the `Events` section of the `kubectl describe pod` out
 In this example, the `i/o timeout` error indicates that the container was unable to reach the database server.
 
 ```sh
-kubectl logs auth-5447fbfb7-gvrbh -c db-init
+$ kubectl logs auth-5447fbfb7-gvrbh -c db-init
 {"commit":"79d968b712cfba4407e2cdc6f848034435c04859","component":"db-init","message":"Starting up","severity":"audit","timestamp":"2019-06-17T15:48:15Z"}
 {"component":"db-init","error":"dial tcp 192.168.19.226:5432: i/o timeout","message":"could not get database connection","severity":"info","timestamp":"2019-06-17T15:48:20Z"}
 ```
@@ -133,7 +133,7 @@ Once you have resolved the network connectivity issue, Deep Security Smart Check
 In this example, the error logs show that the database server has rejected the username / password that you provided.
 
 ```sh
-kubectl logs -f auth-66b5d948c-xht4t -c db-init
+$ kubectl logs -f auth-66b5d948c-xht4t -c db-init
 {"commit":"5c108f2e383fd54fef8d3f6848c0424d9de9e001","component":"db-init","message":"Starting up","severity":"audit","timestamp":"2019-06-22T15:22:08Z"}
 Error: could not set up database: database not available: could not get database connection: pq: password authentication failed for user "postgres"
 ```
@@ -149,7 +149,7 @@ If you did not modify the `overrides.yaml` file, you can simply delete the stuck
 In this example, the error logs show that a secure connection to the database could not be established because the server certificate has been issued by certificate authority that Deep Security Smart Check does not recognize.
 
 ```sh
-$  kubectl logs auth-66b5d948c-t5jj9 -c db-init
+kubectl logs auth-66b5d948c-t5jj9 -c db-init
 {"commit":"5c108f2e383fd54fef8d3f6848c0424d9de9e001","component":"db-init","message":"Starting up","severity":"audit","timestamp":"2019-06-22T15:33:25Z"}
 {"component":"db-init","error":"x509: certificate signed by unknown authority (possibly because of \"crypto/rsa: verification error\" while trying to verify candidate authority certificate \"database.example.com\")","message":"could not get database connection","severity":"info","timestamp":"2019-06-22T15:33:25Z"}
 ```
