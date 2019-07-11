@@ -144,6 +144,21 @@ If you modify the `overrides.yaml` file, you will need to use `helm upgrade` or 
 
 If you did not modify the `overrides.yaml` file, you can simply delete the stuck pods. Kubernetes will re-create the pods.
 
+#### Database does not exist
+
+In this example, the error logs show that the database server has indicated that there is no database for the database user that you assigned.
+
+```sh
+$ kubectl logs auth-5447fbfb7-gvrbh -c db-init
+Error: could not set up database: database not available: could not get database connection: pq: database "sampleuser" does not exist
+```
+
+When Deep Security Smart Check connects to the database for the first time, it does not provide a database name. Postgres attempts to connect to a database with the same name as the user, and will fail if that database does not exist.
+
+Create a database with the same name as the user. Deep Security Smart Check should automatically recover, or you can retry your installation.
+
+**NOTE:** No application data will be stored in this default database. All application data will be stored in service-specific databases on the server.
+
 #### Certificate signed by unknown authority
 
 In this example, the error logs show that a secure connection to the database could not be established because the server certificate has been issued by certificate authority that Deep Security Smart Check does not recognize.
