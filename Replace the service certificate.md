@@ -87,3 +87,17 @@ If you need to undo the procedure described above, you can revert to the auto-ge
    Kubernetes will automatically restart the `proxy` pod.
 
 Once the `proxy` pod has restarted, you should see that the service is using an auto-generated certificate.
+
+## How to use Amazon Certificate Manager certificates with Deep Security Smart Check
+
+If you are running Deep Security Smart Check in Amazon EKS and are using a load balancer (the default), you can use a certificate from AWS Certificate Manager.
+
+Add the following to your `overrides.yaml` file:
+
+```yaml
+service:
+  annotations:
+    service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:[region]:[account-id]:certificate/[certificate-id]
+```
+
+where the value is the <abbrev title="Amazon Resource Name">ARN</abbrev> of the certificate you want to use and run a `helm upgrade` to apply the new overrides.
