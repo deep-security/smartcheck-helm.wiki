@@ -17,9 +17,10 @@ To use SAML single sign-on with Deep Security Smart Check:
 If your Deep Security Smart Check service is available at `smartcheck.example.com`, you can enable SAML by adding the following settings to your `overrides.yaml` file and performing a `helm upgrade` to apply the new settings.
 
 ```yaml
-saml:
-  enabled: true
-  location: smartcheck.example.com
+auth:
+  saml:
+    enabled: true
+    location: smartcheck.example.com
 ```
 
 ```sh
