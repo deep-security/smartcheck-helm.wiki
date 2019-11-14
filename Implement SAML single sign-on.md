@@ -27,7 +27,7 @@ auth:
 helm upgrade \
   --values overrides.yaml \
   deepsecurity-smartcheck \
-  https:/github.com/deep-security/smartcheck-helm/archive/master.tar.gz
+  https://github.com/deep-security/smartcheck-helm/archive/master.tar.gz
 ```
 
 **Tip:** In this example we assume that Deep Security Smart Check is installed as `deepsecurity-smartcheck` and that you are using the latest software release. You may need to modify this command to suit your needs.
