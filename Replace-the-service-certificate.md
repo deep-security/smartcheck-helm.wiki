@@ -98,6 +98,12 @@ Add the following to your `overrides.yaml` file:
 service:
   annotations:
     service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:[region]:[account-id]:certificate/[certificate-id]
+    service.beta.kubernetes.io/aws-load-balancer-type: nlb
+    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
+    service.beta.kubernetes.io/aws-load-balancer-backend-protocol: ssl
+    service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443,5000"
 ```
 
 where the value is the <abbrev title="Amazon Resource Name">ARN</abbrev> of the certificate you want to use and run a `helm upgrade` to apply the new overrides.
+
+**NOTE:** There is a known issue in Kubernetes prior to v.1.15 that the load balancer annotation does not apply properly to AWS NLBs listener. If your cluster is running Kubernetes < 1.15, you will need to confirm that the NLB TLS listener is set to TLS and bound to the desired certificate from ACM.
