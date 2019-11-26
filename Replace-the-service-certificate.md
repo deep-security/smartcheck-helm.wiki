@@ -27,8 +27,6 @@ You should replace this certificate with your own certificate with the correct h
    certificate:
      secret:
        name: dssc-proxy-certificate
-       certificate: tls.crt
-       privateKey: tls.key
    ```
 
 4. Update the service:
