@@ -88,9 +88,9 @@ If you need to undo the procedure described above, you can revert to the auto-ge
 
 Once the `proxy` pod has restarted, you should see that the service is using an auto-generated certificate.
 
-## How to use Amazon Certificate Manager certificates with Deep Security Smart Check
+## How to use Amazon Certificate Manager / AWS Identity and Access Management certificates with Deep Security Smart Check
 
-If you are running Deep Security Smart Check in Amazon EKS and are using a load balancer (the default), you can use a certificate from AWS Certificate Manager.
+If you are running Deep Security Smart Check in Amazon <abbrev title="Elastic Kubernetes Service">EKS</abbrev> and are using a load balancer (the default), you can use a certificate from Amazon Certificate Manager or <abbrev title="Amazon Web Services">AWS</abbrev> Identity and Access Management.
 
 Add the following to your `overrides.yaml` file:
 
@@ -98,12 +98,10 @@ Add the following to your `overrides.yaml` file:
 service:
   annotations:
     service.beta.kubernetes.io/aws-load-balancer-ssl-cert: arn:aws:acm:[region]:[account-id]:certificate/[certificate-id]
-    service.beta.kubernetes.io/aws-load-balancer-type: nlb
-    service.beta.kubernetes.io/aws-load-balancer-cross-zone-load-balancing-enabled: "true"
     service.beta.kubernetes.io/aws-load-balancer-backend-protocol: ssl
     service.beta.kubernetes.io/aws-load-balancer-ssl-ports: "443,5000"
 ```
 
 where the value is the <abbrev title="Amazon Resource Name">ARN</abbrev> of the certificate you want to use and run a `helm upgrade` to apply the new overrides.
 
-**NOTE:** There is a known issue in Kubernetes prior to v.1.15 that the load balancer annotation does not apply properly to AWS NLBs listener. If your cluster is running Kubernetes < 1.15, you will need to confirm that the NLB TLS listener is set to TLS and bound to the desired certificate from ACM.
+If you have a certificate that you want to import into AWS, see [SSL/TLS Certificates for Classic Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-server-cert.html) for instructions and limitations.
