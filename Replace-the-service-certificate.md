@@ -103,3 +103,5 @@ service:
 where the value is the <abbrev title="Amazon Resource Name">ARN</abbrev> of the certificate you want to use and run `helm upgrade` to apply the new overrides.
 
 If you have a certificate that you want to import into AWS, see [SSL/TLS Certificates for Classic Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-server-cert.html) for instructions and limitations.
+
+**NOTE:** These annotations are defined by the AWS load-balancer controller in Kubernetes. See the [Kubernetes documentation](https://kubernetes.io/docs/concepts/cluster-administration/cloud-providers/#load-balancers) for full details on these annotations and other options that exist, including how to specify the security group assigned to the load balancer that Kubernetes creates.
