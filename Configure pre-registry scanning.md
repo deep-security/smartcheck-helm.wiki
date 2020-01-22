@@ -72,3 +72,9 @@ stage("Deep Security Smart Check scan") {
 ```
 
 Remember that you can run this stage in parallel with any test stages that your pipeline requires.
+
+> **Note:** The `smartcheckCredentialsId` and `preregistryCredentialsId` above refer to the Jenkins credentials that you have created for accessing Deep Security Smart Check and the built-in registry, respectively.
+>
+> For the `smartcheckCredentialsId`, create a "Username with password" credential in Jenkins with the username and password of a Deep Security Smart Check user that has the `Administrator` or `User` role. Provide the ID for this credential as the value for `smartcheckCredentialsId`.
+>
+> For the `preregistryCredentialsId`, create a "Username with password" credential in Jenkins with the `registry.auth.username` and `registry.auth.password` that you put in the `overrides.yaml` file as described in [Enable the scan registry in Deep Security Smart Check](#enable-the-scan-registry-in-deep-security-smart-check) above. Provide the ID for this credential as the value for `preregistryCredentialsId`.
