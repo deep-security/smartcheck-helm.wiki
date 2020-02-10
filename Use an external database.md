@@ -20,6 +20,8 @@ db:
   port: 5432
 ```
 
+**NOTE:** Postgres attempts to connect to a database with the same name as the user, and will fail if that database does not exist. Ensure that a database with the same name as the user exists on the server and that the user has administrative rights on that database.
+
 ### Configure TLS for your database connection
 
 By default, Deep Security Smart Check uses a secure connection to your database server. You will likely need to configure trust for the certificate authority that created your database server's <abbr title="Transport Layer Security">TLS</abbr> certificate.
