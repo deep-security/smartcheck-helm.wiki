@@ -22,6 +22,32 @@ Read the [API reference documentation](https://deep-security.github.io/smartchec
 
 Use the **Content Rules** section of the Deep Security Smart Check user interface to manage ruleset collections.
 
+## Check file permissions
+
+You can create custom rules that check file permissions by examining the value of the `filemode` external variable.
+
+```yara
+rule suid
+{
+  meta:
+    severity = "medium"
+    description = "Found a file with the setuid bit set. If your environment drops the CAP_SETUID capability then this is not an issue."
+
+  condition:
+    (filemode & 2048) > 0 // 04000 = suid
+}
+
+rule sgid
+{
+  meta:
+    severity = "medium"
+    description = "Found a file with the setgid bit set. If your environment drops the CAP_SETGID capability then this is not an issue."
+
+  condition:
+    (filemode & 1024) > 0 // 02000 = sgid
+}
+```
+
 ## Set rule severity and description
 
 When Deep Security Smart Check finds content that matches your rule, it will report a finding. You can control the severity and description of the finding using the rule metadata.
