@@ -19,6 +19,8 @@ Content-Type: application/json
 }
 ```
 
+The value of the `scan` attribute is the scan details object as detailed in the [API documentation](https://deep-security.github.io/smartcheck-docs/api/index.html#operation/describeScan).
+
 ## Create the web hook
 
 When you create the web hook, set the `secret` attribute to a value that only Deep Security Smart Check and your server will know. In this example, we're using `correct horse battery staple` as our shared secret, but you should use a long string of random characters.
