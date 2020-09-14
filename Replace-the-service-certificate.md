@@ -108,10 +108,10 @@ If you have a certificate that you want to import into AWS, see [SSL/TLS Certifi
 
 ## How to use Google Cloud Manage Certificate with Deep Security Smart Check
 
-If you run your cluster on Google Kubernetes Engine, you are able to [Using Google-managed SSL certificates
+If you are running Deep Security Smart Check on Google Kubernetes Engine, you are able to [Using Google-managed SSL certificates
 ](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs).  However, you need to use Ingress (not default) to access Deep Security Smart Check.
 
-1. Follow the steps in [Creating an Ingress with a managed certificate](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs#console) to create a ManagedCertificate (my-certificate-name) and  a reserved static IP address (my-address-name).
+1. Follow the steps in [Creating an Ingress with a managed certificate](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs#console) to create a ManagedCertificate (my-certificate-name) and a reserved static IP address (my-address-name).
 
 2. Add the following to your `overrides.yaml` file and deploy/upgrade Smart Check.
 ```yaml
