@@ -105,3 +105,34 @@ where the value is the <abbrev title="Amazon Resource Name">ARN</abbrev> of the 
 If you have a certificate that you want to import into AWS, see [SSL/TLS Certificates for Classic Load Balancers](https://docs.aws.amazon.com/elasticloadbalancing/latest/classic/ssl-server-cert.html) for instructions and limitations.
 
 **NOTE:** These annotations are defined by the AWS load-balancer controller in Kubernetes. See the [Kubernetes documentation](https://kubernetes.io/docs/concepts/cluster-administration/cloud-providers/#load-balancers) for full details on these annotations and other options that exist, including how to specify the security group assigned to the load balancer that Kubernetes creates.
+
+## How to use Google Cloud Manage Certificate with Deep Security Smart Check
+
+If you run your cluster on Google Kubernetes Engine, you are able to [Using Google-managed SSL certificates
+](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs).  However, you need to use Ingress (not default) to access Deep Security Smart Check.
+
+1. Follow the steps in [Creating an Ingress with a managed certificate](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs#console) to create a ManagedCertificate (my-certificate-name) and  a reserved static IP address (my-address-name).
+
+2. Add the following to your `overrides.yaml` file and deploy/upgrade Smart Check.
+```yaml
+service:
+  annotations:
+    cloud.google.com/app-protocols: '{"https":"HTTPS"}'
+```
+
+3. Create an ingress with ManagedCertificate name and reserved static IP address name filled in.
+```yaml
+apiVersion: networking.k8s.io/v1beta1
+kind: Ingress
+metadata:
+  name: ingress-name
+  annotations:
+    kubernetes.io/ingress.global-static-ip-name: <my-address-name>
+    networking.gke.io/managed-certificates: <my-certificate-name>
+spec:
+  backend:
+    serviceName: proxy
+    servicePort: 443
+```
+
+If you have existing certificates, check [Migrating to Google-managed certificates from self-managed certificates](https://cloud.google.com/kubernetes-engine/docs/how-to/managed-certs#console) for instructions and limitations.
