@@ -55,6 +55,28 @@ You can then install Deep Security Smart Check with these overrides.
 
 Deep Security Smart Check does not support migrating from the built-in database to an external database. You must re-install.
 
+## Install Deep Security Smart Check with RDS for PostgresSQL in EKS
+
+If you don't have an EKS cluster, [eksctl](https://eksctl.io/) is a convenient tool to provision an EKS cluster. We suggest that you deploy [RDS for PostgreSQL](https://aws.amazon.com/rds/postgresql/) in the same VPC as the cluster.
+
+To facilitate the communication between the cluster and RDS, you need to allow inbound traffic from your cluster's security group in the RDS security group. If the cluster has multiple security groups, you may need to do this for all security groups. You should also allow inbound traffic from RDS to the cluster at port 5432.
+
+For security reason, do not give the public access to the RDS instance.
+
+By default, TLS is enabled in RDS. You can obtain the [root certificate](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.SSL.html) to configure the secret for Smart Check to connect to RDS as described above.
+
+## Install Deep Security Smart Check with Azure Database for PostgreSQL in AKS
+
+You can follow Azure document to prevision an AKS cluster using the [Azure portal](https://docs.microsoft.com/en-us/azure/aks/kubernetes-walkthrough-portal) or
+the [Azure CLI](https://docs.microsoft.com/en-us/azure/aks/kubernetes-walkthrough). We recommend that you select a virtual machine type that supports [accelerated networking](https://docs.microsoft.com/en-us/azure/virtual-network/create-vm-accelerated-networking-cli)
+ for the cluster nodes. Accelerated networking greatly improves the networking performance. [D/DSv2 and F/Fs](https://docs.microsoft.com/en-us/azure/virtual-machines/sizes?toc=%2Fazure%2Fvirtual-network%2Ftoc.json) types
+of virtual machines support accelerated networking. 
+
+Follow the Azure documentation to create a database using either the [Azure portal](https://docs.microsoft.com/en-us/azure/postgresql/quickstart-create-server-database-portal)
+or the [Azure CLI](https://docs.microsoft.com/en-us/azure/postgresql/quickstart-create-server-database-portal). To allow secure and direct connection between the cluster and database, enable [VNet service endpoints and VNet rules in Azure Database for PostgreSQL](https://docs.microsoft.com/en-us/azure/postgresql/howto-manage-vnet-using-portal).
+
+If TLS connectivity needs to be enforced, you can obtain the [root certificate](https://cacerts.digicert.com/DigiCertGlobalRootG2.crt.pem) to configure the secret for Smart Check to connect to Azure Database as described above.
+
 ## Troubleshooting
 
 If there is a problem with your setup, any pods that rely on the database connection will get stuck trying to initialize.
