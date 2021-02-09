@@ -49,6 +49,16 @@ You can then install Deep Security Smart Check with these overrides.
 
 **NOTE:** At this time, Deep Security Smart Check only supports database certificates with RSA keys.
 
+### Configure a locale for your database connection
+By default, Deep Security Smart Check expects the database cluster to have a locale setting of 'en_US.utf8'. If that does not match your database locale, you need to specify the locale in the database connection so that Smart Check can create its service databases successfully. For example, use 'en-US' for Postgres on Windows (English, US).
+To do this, add locale-ctype and locale-collate as additional environmental variables in the database section:
+```yaml
+db:
+  env:
+    locale_ctype: en-US
+    locale_collate: en-US
+```
+
 ### Install Deep Security Smart Check with RDS for PostgresSQL in EKS
 
 If you don't have an EKS cluster, [eksctl](https://eksctl.io/) is a convenient tool to provision an EKS cluster. We suggest that you deploy [RDS for PostgreSQL](https://aws.amazon.com/rds/postgresql/) in the same VPC as the cluster.
