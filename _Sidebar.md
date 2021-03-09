@@ -1,5 +1,6 @@
 - [Use an external database](Use-an-external-database)
 - [Configure pre-registry scanning](Configure-pre-registry-scanning)
+- [Configure Smart Check Scanner Timeouts](Configure-Smart-Check-Scanner-Timeouts)
 - [Implement SAML single sign-on](Implement-SAML-single-sign-on)
 - [Replace the service certificate](Replace-the-service-certificate)
 - [Create custom content rules](Create-custom-content-rules)
