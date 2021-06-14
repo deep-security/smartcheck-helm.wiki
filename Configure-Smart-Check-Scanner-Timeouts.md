@@ -1,3 +1,3 @@
 This information has been moved to the [Trend Micro Cloud One - Container Security help](https://cloudone.trendmicro.com/docs/container-security/sc-scan-timeouts/).
 
-**Note:** Trend Micro Cloud One - Container Security is sold separately from Deep Security Smart Check. If you haven't subscribed to Container Security, you can continue to use Smart Check on its own and disregard the parts of the help pertaining to the Container Security service.
+**Note:** If you have a Smart Check license but haven't subscribed to Container Security, you can continue to use Smart Check on its own and disregard the parts of the help pertaining to the Container Security service. You can also [register for a free trial](http://cloudone.trendmicro.com/trial) of Container Security.
